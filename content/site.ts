@@ -31,7 +31,7 @@ export const wedding = {
 export const families = {
   bride: {
     label: "Parents of the bride",
-    parents: ["Engr Sylvester Oghenemurokor Oru", "Dr Patricia OGHENEKEVWE Oru"],
+    parents: ["Engr Sylvester Oghenemurokor Oru", "Dr Patricia Oghenekevwe Oru"],
   },
   groom: {
     label: "Parents of the groom",

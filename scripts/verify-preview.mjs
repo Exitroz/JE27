@@ -149,10 +149,6 @@ try {
 
     const landed = [];
     for (const id of ["invitation", "story", "the-day", "moments", "rsvp"]) {
-      if (view.isMobile) {
-        await page.click(".nav-toggle");
-        await settle(page);
-      }
       await page.click(`.nav-links a[href="#${id}"]`);
       const at = () => page.evaluate((id) => ({ hash: location.hash === `#${id}`, top: Math.round(document.getElementById(id).getBoundingClientRect().top) }), id);
       let where = await at();

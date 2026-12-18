@@ -306,6 +306,17 @@ Not checked: the new-reply limit by burst on production (each would email
 Edward; proven on the preview), a real phone, a screen reader, an automatic
 scheduled retry run.
 
+## Changes after launch (18 December 2026, at the couple's request)
+
+- The letter that rises from the envelope now carries the couple's photograph
+  (`gallery-embrace.jpg`, with a paper margin) in place of the "J&E" lettering.
+  The wax seal keeps the monogram.
+- The bride's mother's name is written "Dr Patricia Oghenekevwe Oru" (was in
+  capitals), here and in `JE27-Confirmed-Content.md`.
+- Phones (up to 40rem wide): the menu button is gone. The five section links
+  sit in a bar fixed to the bottom of the screen, each under its own icon, with
+  the section in view marked. Wide screens keep the links at the top.
+
 ## Design record
 
 `design.md` at the project root is the locked design system. The approved

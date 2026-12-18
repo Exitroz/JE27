@@ -11,6 +11,8 @@ import {
   type MouseEvent,
   type ReactNode,
 } from "react";
+import Image from "next/image";
+import embrace from "@/assets/gallery-embrace.jpg";
 import { couple, wedding } from "@/content/site";
 import { OliveBranch } from "./OliveBranch";
 
@@ -132,7 +134,13 @@ export function InvitationShell({ children }: { children: ReactNode }) {
           >
             <span className="envelope-back" />
             <span className="envelope-letter">
-              <span>{couple.monogram}</span>
+              <Image
+                className="envelope-photo"
+                src={embrace}
+                alt=""
+                sizes="(max-width: 40rem) 84vw, 540px"
+                priority
+              />
             </span>
             <span className="envelope-front">
               <svg viewBox="0 0 600 352" preserveAspectRatio="none" aria-hidden="true" focusable="false">

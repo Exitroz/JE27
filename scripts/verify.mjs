@@ -204,7 +204,7 @@ for (const [w, h, tag] of [[1440, 900, "desktop-1440"], [390, 844, "mobile-390"]
       scrollable: getComputedStyle(de).overflowY !== "hidden" && de.scrollHeight > innerHeight,
       inert: document.querySelector(".site").inert,
       h1: vis("#page-title"),
-      parents: document.body.innerText.includes("Engr Sylvester Oghenemurokor Oru") && document.body.innerText.includes("Dr Patricia OGHENEKEVWE Oru") && document.body.innerText.includes("Mrs Ifeoma Grace Ezeanaka"),
+      parents: document.body.innerText.includes("Engr Sylvester Oghenemurokor Oru") && document.body.innerText.includes("Dr Patricia Oghenekevwe Oru") && document.body.innerText.includes("Mrs Ifeoma Grace Ezeanaka"),
       story: vis(".story-text") && document.querySelector(".story-text").innerText.includes("Chukwuebuka"),
       storyParagraphs: document.querySelectorAll(".story-text p").length,
       navLinks: [...document.querySelectorAll(".nav-links a")].filter((a) => a.getBoundingClientRect().width > 0).length,
@@ -284,23 +284,21 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
   check(`${w}px nav: Invitation, Our Story, The Day, Moments, RSVP in order`, labels.join(",") === "Invitation,Our Story,The Day,Moments,RSVP", labels.join(","));
   const mobile = w < 640;
   if (mobile) {
-    const before = await page.evaluate(() => getComputedStyle(document.querySelector(".nav-links")).display);
-    await page.click(".nav-toggle");
-    const after = await page.evaluate(() => ({ d: getComputedStyle(document.querySelector(".nav-links")).display, x: document.querySelector(".nav-toggle").getAttribute("aria-expanded") }));
-    check("Phone menu: closed by default, opens with the button (aria-expanded true)", before === "none" && after.d === "flex" && after.x === "true");
-    await page.screenshot({ path: join(SHOTS, "mobile-390-2b-menu-open.jpg"), type: "jpeg", quality: 86 });
-    await page.keyboard.press("Escape");
-    check("Phone menu: Escape closes it", (await page.evaluate(() => getComputedStyle(document.querySelector(".nav-links")).display)) === "none");
+    const bar = await page.evaluate(() => {
+      const nav = document.querySelector(".site-nav").getBoundingClientRect();
+      const links = [...document.querySelectorAll(".nav-links a")];
+      return { fixed: getComputedStyle(document.querySelector(".site-nav")).position === "fixed", bottom: Math.round(innerHeight - nav.bottom), icons: links.every((a) => a.querySelector("svg").getBoundingClientRect().width >= 20), tall: links.every((a) => a.getBoundingClientRect().height >= 48), toggle: !!document.querySelector(".nav-toggle") };
+    });
+    check("Phone: no menu button; five links with icons in a bar fixed to the bottom", bar.fixed && bar.bottom === 0 && bar.icons && bar.tall && !bar.toggle, JSON.stringify(bar));
   }
   let ok = true;
   const detail = [];
   for (const id of ["invitation", "story", "the-day", "moments", "rsvp"]) {
     await page.evaluate(() => scrollTo(0, 0));
-    if (mobile) await page.click(".nav-toggle");
     await page.click(`.nav-links a[href="#${id}"]`);
     await sleep(250);
     const r = await page.evaluate((id) => ({ hash: location.hash, top: Math.round(document.getElementById(id).getBoundingClientRect().top), menu: getComputedStyle(document.querySelector(".nav-links")).position === "absolute" ? getComputedStyle(document.querySelector(".nav-links")).display : "inline" }), id);
-    const good = r.hash === `#${id}` && r.top >= -2 && r.top <= 80 && (!mobile || r.menu === "none");
+    const good = r.hash === `#${id}` && r.top >= -2 && r.top <= 80 ;
     ok &&= good;
     detail.push(`${id}:${r.top}`);
   }

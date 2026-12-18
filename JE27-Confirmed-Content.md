@@ -37,7 +37,7 @@ This file is authoritative for event details and scope. The champagne-gold/olive
 Bride's parents:
 
 - Engr Sylvester Oghenemurokor Oru
-- Dr Patricia OGHENEKEVWE Oru
+- Dr Patricia Oghenekevwe Oru
 
 Groom's parents:
 

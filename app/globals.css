@@ -335,15 +335,19 @@ html.is-sealed {
   inset: 6% 5% 5%;
   z-index: 2;
   display: grid;
-  justify-items: center;
-  align-content: start;
-  padding-top: 7%;
+  padding: 2.5%;
   border-radius: 1px;
   background: var(--color-paper);
-  color: var(--color-field);
-  font-size: clamp(1.25rem, 5vw, 2rem);
-  font-style: italic;
   transition: transform 560ms var(--ease-out) 640ms;
+}
+
+/* The couple's photograph, as a print with a paper margin. */
+.envelope-photo {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: 50% 32%;
 }
 
 .envelope .envelope-letter {
@@ -565,46 +569,8 @@ html.js .entrance[data-phase="opening"] .envelope-letter {
   position: relative;
 }
 
-.nav-toggle {
+.nav-icon {
   display: none;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius);
-  background: none;
-  color: var(--color-field-2);
-  font: inherit;
-  cursor: pointer;
-}
-
-.nav-toggle-bars,
-.nav-toggle-bars::before,
-.nav-toggle-bars::after {
-  display: block;
-  width: 26px;
-  border-top: 1.5px solid currentColor;
-}
-
-.nav-toggle-bars {
-  position: relative;
-}
-
-.nav-toggle-bars::before,
-.nav-toggle-bars::after {
-  content: "";
-  position: absolute;
-  left: 0;
-}
-
-.nav-toggle-bars::before {
-  top: -9px;
-}
-
-.nav-toggle-bars::after {
-  top: 6px;
 }
 
 .nav-links {
@@ -1494,33 +1460,77 @@ html.js .entrance[data-phase="opening"] .envelope-letter {
 }
 
 @media (max-width: 40rem) {
-  /* Five links do not fit a phone: with scripting they sit behind a menu button. */
-  html.js .nav-toggle {
-    display: inline-flex;
+  /* Phones: the five links become a fixed bar along the bottom, icon over label. */
+  body {
+    padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
   }
 
-  html.js .nav-links {
-    position: absolute;
-    top: 100%;
-    right: 0;
-    z-index: 100;
-    display: none;
+  .site-nav {
+    --nav-bar: 4rem;
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 300;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    border-top: 1px solid var(--color-gold-rule);
+    background: var(--color-field-3);
+  }
+
+  .nav-links {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  .nav-links a {
+    position: relative;
+    display: flex;
     flex-direction: column;
-    min-width: 12rem;
-    padding: var(--space-xs) 0;
-    border: 1px solid var(--color-gold-rule);
-    background: var(--color-paper);
-    box-shadow: 0 10px 24px var(--color-shadow-soft);
+    justify-content: center;
+    gap: 0.25rem;
+    min-height: var(--nav-bar);
+    padding: 0.5rem 0.125rem 0.375rem;
+    font-size: 0.75rem;
+    letter-spacing: 0;
+    line-height: 1.1;
+    white-space: nowrap;
+    color: var(--color-on-field-muted);
   }
 
-  html.js .site-nav[data-open="true"] .nav-links {
-    display: flex;
+  .nav-links a:hover {
+    color: var(--color-paper);
+    text-decoration: none;
   }
 
-  html.js .nav-links a {
-    display: flex;
-    min-height: var(--control);
-    padding: 0 var(--space-lg);
+  .nav-links a:focus-visible {
+    outline-color: var(--color-focus-on-field);
+    outline-offset: -3px;
+  }
+
+  .nav-icon {
+    display: block;
+    width: 1.625rem;
+    height: 1.625rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .nav-links a[aria-current] {
+    color: var(--color-champagne);
+  }
+
+  .nav-links a[aria-current]::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 2.25rem;
+    height: 3px;
+    border-radius: 0 0 3px 3px;
+    background: currentColor;
+    translate: -50% 0;
   }
 
   .masthead {

@@ -28,7 +28,7 @@ expected.forEach((p, i) => {
 
 for (const name of [
   "Engr Sylvester Oghenemurokor Oru",
-  "Dr Patricia OGHENEKEVWE Oru",
+  "Dr Patricia Oghenekevwe Oru",
   "Surv Ejiofor Edward Ezeanaka",
   "Mrs Ifeoma Grace Ezeanaka",
   "Chukwuebuka",
