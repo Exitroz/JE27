@@ -279,9 +279,12 @@ and its notices were then removed; production holds no replies.
 
 Retry: missing and wrong secrets get 401. One manual run with the production
 secret answered `ran: true, attempted: 0`. The schedule `0 13 * * *` (daily,
-some time in the 13:00 UTC hour, 06:00 to 06:59 Calgary time) is registered on
+some time in the 13:00 UTC hour: 07:00 to 07:59 Calgary time, 14:00 to 14:59
+Nigeria time) is registered on
 the live deployment. No automatic scheduled run has been observed yet; the
-first is due 18 December 2026 between 13:00 and 13:59 UTC. Check it in Vercel
+first is due 18 December 2026 between 13:00 and 13:59 UTC. PENDING: record the
+actual automatic run here (timestamp, deployment, HTTP result, outcome) once
+it has been seen. A manual run does not count. Check it in Vercel
 under Observability, Schedules, Cron Jobs, View Logs (user agent
 `vercel-cron/1.0`).
 
@@ -292,6 +295,12 @@ previous production deployment. Rollback does not touch the production database
 or settings; replies stay in Neon. To return to the application:
 `npx vercel promote https://je27-kvp6hk3fw-henry-f857.vercel.app --scope
 henry-f857`.
+
+Local development: `.env.local` sets `RSVP_NOTIFICATIONS=suppress`, so a reply
+submitted in a local review is saved to the development database and no email
+is sent. Production sending is unaffected. The temporary `.env.production-db`
+file was deleted after launch; the production connection lives only in Vercel
+and Neon.
 
 Not checked: the new-reply limit by burst on production (each would email
 Edward; proven on the preview), a real phone, a screen reader, an automatic
