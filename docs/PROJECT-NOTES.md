@@ -197,6 +197,57 @@ Left for the deployment stage (nothing on Vercel exists yet): the Neon
 production branch, the environment variables on Vercel and the daily retry
 schedule.
 
+## Stage 4: GitHub and Vercel preview (18 December 2026)
+
+GitHub: `origin` is https://github.com/Exitroz/JE27.git (public, empty before
+the first push). Work is on the `stage-4-preview` branch, pushed without force.
+Because the repository was empty, GitHub made that branch the default.
+Excluded from Git: `.env*` (except `.env.example`), `.vercel/`, `.claude/`,
+`docs/screenshots/` and database dumps.
+
+Vercel: project `je27` in the Hobby team "Henry", default address
+https://je27.vercel.app. Deployed from the command line; the GitHub repository
+is not connected to the project, so pushes do not deploy by themselves.
+
+- Production holds only a plain "being prepared" holding page (the mandatory
+  first deployment of a new project). It has no RSVP, email or retry schedule.
+- The wedding application is deployed as a Preview. Preview addresses are
+  behind Vercel Authentication (Standard Protection), so only a signed-in
+  member of the Vercel team can open them.
+- Preview-only settings on Vercel: `DATABASE_URL` (the Neon development
+  branch), `CRON_SECRET` (a preview-only value) and
+  `RSVP_NOTIFICATIONS=suppress`. No SMTP settings exist on Vercel, so a preview
+  cannot send email. The Production environment has no settings at all.
+- Notification mode: `RSVP_NOTIFICATIONS` is `send` or `suppress`. Unset, a
+  Vercel preview suppresses and everything else sends. A suppressed notice is
+  stored with status `suppressed` (0 attempts, no sent time) and is never
+  picked up by the retry. Existing databases are upgraded once (table
+  `rsvp_schema`, version 2).
+- Vercel cron schedules run against production only. Production is the holding
+  page, so the retry schedule in `vercel.json` is not running anywhere yet.
+- Protection Bypass for Automation is enabled on the project so the checks can
+  reach the protected preview. The secret lives only in Vercel.
+
+Checks: `node scripts/verify-preview.mjs <preview URL>` (40 of 40 passed on the
+deployed preview, desktop and phone sizes): sealed opening, replay, navigation,
+story, eight photographs, both maps, a test reply created through the form,
+refreshed and edited through its private link (same record, link on the
+preview address), suppressed notices, rate limits (429 with Retry-After),
+guessed tokens refused, retry endpoint rejecting missing and wrong secrets, and
+the cutoff 2027-01-10T06:00:00.000Z. Test replies were removed afterwards.
+Local: build, typecheck, content check, 33 service, 19 hardening, 51
+end-to-end checks.
+
+Not checked on the preview: closing at the cutoff by moving the clock (the test
+clock is disabled on Vercel; covered locally), real email, the retry run
+itself, a real phone, a screen reader.
+
+Left for Stage 5 (production): Neon production branch string, SMTP settings,
+`CRON_SECRET` and `RSVP_NOTIFY_TO` in the Vercel Production environment
+(`RSVP_NOTIFICATIONS` unset or `send`, `RSVP_EMAIL_TEST_LABEL` unset); promote
+the application to production; confirm the daily retry runs; decide whether to
+connect the GitHub repository to Vercel and whether `main` should exist.
+
 ## Design record
 
 `design.md` at the project root is the locked design system. The approved

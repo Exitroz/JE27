@@ -12,7 +12,8 @@
     "test:http": "node tests/rsvp-http.test.mjs",
     "test:hardening": "node tests/rsvp-hardening.test.mjs",
     "verify:db": "tsx scripts/verify-hosted-db.mts",
-    "verify:email": "tsx scripts/verify-email.mts"
+    "verify:email": "tsx scripts/verify-email.mts",
+    "verify:preview": "node scripts/verify-preview.mjs"
   },
   "dependencies": {
     "next": "^16.5.3",
