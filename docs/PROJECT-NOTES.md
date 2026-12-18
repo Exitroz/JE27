@@ -242,11 +242,60 @@ Not checked on the preview: closing at the cutoff by moving the clock (the test
 clock is disabled on Vercel; covered locally), real email, the retry run
 itself, a real phone, a screen reader.
 
-Left for Stage 5 (production): Neon production branch string, SMTP settings,
-`CRON_SECRET` and `RSVP_NOTIFY_TO` in the Vercel Production environment
-(`RSVP_NOTIFICATIONS` unset or `send`, `RSVP_EMAIL_TEST_LABEL` unset); promote
-the application to production; confirm the daily retry runs; decide whether to
-connect the GitHub repository to Vercel and whether `main` should exist.
+## Stage 5: production launch (18 December 2026)
+
+Live at https://je27.vercel.app since 18 December 2026 (promoted about 02:00
+UTC).
+
+- GitHub: `main` is the default branch and the Vercel production branch;
+  `stage-4-preview` is kept. The repository is connected to the Vercel project.
+- Live deployment: `dpl_Ft77iTZqod1af7K4r2wDovBGEBS3`
+  (je27-kvp6hk3fw-henry-f857.vercel.app), target Production, built from `main`
+  at commit `e027e9c` with Production settings, staged with
+  `vercel deploy --prod --skip-domain`, checked, then promoted with
+  `vercel promote` (no rebuild).
+- "Auto-assign Custom Production Domains" is OFF on the project. A push to
+  `main` builds a staged Production deployment that is NOT live until someone
+  promotes it: `npx vercel promote <deployment url> --scope henry-f857`.
+- Production settings on Vercel: `DATABASE_URL` (Neon production branch, a
+  different host from development), `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`,
+  `SMTP_PASS`, `RSVP_NOTIFY_TO`, `RSVP_NOTIFICATIONS=send`, `CRON_SECRET`.
+  No test-label or test-clock settings. Preview keeps the development
+  database with notifications suppressed.
+- Production database: empty before launch; the application created its
+  tables (schema version 2). Nothing was copied from development.
+- Preview and generated deployment addresses stay behind Vercel sign-in. The
+  temporary Protection Bypass for Automation secret has been removed.
+
+Checks before launch, on the staged build: `VERIFY_TARGET=production node
+scripts/verify-preview.mjs <url>`, 38 of 38 passed (pages, maps, eight
+photographs, phone layout, protection, cutoff, guessed tokens, request rate
+limit). One reply named "[TEST] ZZ Verification" was created and edited through
+the form: one record, revisions 1 and 2, both notices recorded as sent on the
+first attempt, and Edward confirmed both arrived. After launch, in a signed-out
+browser: the invitation and the open RSVP form load without sign-in, and the
+kept test reply's edit link began with https://je27.vercel.app. The test reply
+and its notices were then removed; production holds no replies.
+
+Retry: missing and wrong secrets get 401. One manual run with the production
+secret answered `ran: true, attempted: 0`. The schedule `0 13 * * *` (daily,
+some time in the 13:00 UTC hour, 06:00 to 06:59 Calgary time) is registered on
+the live deployment. No automatic scheduled run has been observed yet; the
+first is due 18 December 2026 between 13:00 and 13:59 UTC. Check it in Vercel
+under Observability, Schedules, Cron Jobs, View Logs (user agent
+`vercel-cron/1.0`).
+
+Rollback: `npx vercel rollback https://je27-qzepsehab-henry-f857.vercel.app
+--scope henry-f857` returns je27.vercel.app to the holding page
+(`dpl_7KoNXAPBKpwYu4ZNY1E3UChMVvNa`). The Hobby plan can roll back only to the
+previous production deployment. Rollback does not touch the production database
+or settings; replies stay in Neon. To return to the application:
+`npx vercel promote https://je27-kvp6hk3fw-henry-f857.vercel.app --scope
+henry-f857`.
+
+Not checked: the new-reply limit by burst on production (each would email
+Edward; proven on the preview), a real phone, a screen reader, an automatic
+scheduled retry run.
 
 ## Design record
 
