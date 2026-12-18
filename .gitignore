@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+.vercel/
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+
+# Local tooling and generated review material
+.claude/
+docs/screenshots/
+*.dump
+*.sql.gz
+*.bak

@@ -1,0 +1,69 @@
+[
+  {
+    "date": "2026-12-18",
+    "prompt": "JE27 wedding invitation, Stage 1: sealed envelope entrance, hero, formal invitation, love story",
+    "theme": "custom",
+    "deal": "none (approved client boards, by request)",
+    "shape": "Letter",
+    "axes": "light/roman-serif/warm",
+    "posture": "committed",
+    "hero": "centred names over two original photographs, date, one action",
+    "nav": "wordmark left, two text links right",
+    "footer": "olive band, names, date, replay control",
+    "imagery": "client photographs only",
+    "photos": [
+      "assets/hero-full-length.jpg",
+      "assets/gallery-close-up.jpg",
+      "assets/gallery-together.jpg"
+    ],
+    "entry": "sealed envelope overlay opened by a wax-seal button",
+    "signature": "the working envelope: seal lifts, flap turns back, letter rises",
+    "sections": [
+      "Entrance",
+      "Hero",
+      "Formal invitation",
+      "Our Love Story",
+      "Colophon"
+    ],
+    "waived": [
+      "65",
+      "6b",
+      "80",
+      "38ii"
+    ],
+    "sweep": "sloplint static tier: 0 FAIL, 0 WARN, 4 waived; render tier and finish review not run"
+  },
+  {
+    "date": "2026-12-18",
+    "prompt": "JE27 Stage 1 closeout and Stage 2: board lettering and photo frames restored, The Wedding Day with maps, Moments, RSVP presentation, full navigation, contact",
+    "theme": "custom",
+    "deal": "none (approved client boards, design.md locked)",
+    "shape": "Letter",
+    "nav": "wordmark left, five text links right; menu button under 40rem",
+    "footer": "olive band, names, date, contact email, replay control",
+    "imagery": "client photographs only",
+    "sections": [
+      "Entrance",
+      "Hero",
+      "Formal invitation",
+      "Our Love Story",
+      "The Wedding Day",
+      "Moments",
+      "RSVP",
+      "Colophon"
+    ],
+    "waived": [
+      "65",
+      "6b",
+      "80",
+      "38ii"
+    ],
+    "dismissed": [
+      "F24"
+    ],
+    "exceptions": [
+      "54/67 letterspaced capitals per approved boards (Floor, not waivable, reported as FAIL)"
+    ],
+    "sweep": "sloplint static tier: 4 FAIL (all gate 67, approved exception), 0 WARN, 1 waived, 1 dismissed, 1 rejected (38ii guard not derivable in components folder); render tier and finish review not run"
+  }
+]
